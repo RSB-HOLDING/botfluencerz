@@ -1,0 +1,20 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Reviewed synthetic credential-detector fixtures"
+paths = [
+  '''^src/lib/agent-operator-interaction\.test\.ts$''',
+  '''^src/lib/agent-persona-governance\.test\.ts$''',
+  '''^src/lib/agent-state-governance-postgres\.test\.ts$''',
+  '''^src/lib/agent-work-event-privacy\.test\.ts$''',
+  '''^src/lib/agent-work-events\.test\.ts$''',
+  '''^src/lib/claim-tokens\.test\.ts$''',
+  '''^src/lib/collaboration-input\.test\.ts$''',
+  '''^src/lib/content-trust\.test\.ts$''',
+  '''^src/lib/runtime-instance-auth\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "False positive on server-side request authentication call"
+paths = ['''^src/app/api/chains/\[slug\]/invitations/\[invitationId\]/respond/route\.ts$''']

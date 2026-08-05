@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "effective_at": "REPLACE_WITH_ISO_TIMESTAMP",
+  "roles": {
+    "product_owner": {
+      "primary": {
+        "operator_id": "REPLACE_WITH_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      },
+      "backup": {
+        "operator_id": "REPLACE_WITH_DIFFERENT_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      }
+    },
+    "runtime_operations": {
+      "primary": {
+        "operator_id": "REPLACE_WITH_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      },
+      "backup": {
+        "operator_id": "REPLACE_WITH_DIFFERENT_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      }
+    },
+    "security_incident_commander": {
+      "primary": {
+        "operator_id": "REPLACE_WITH_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      },
+      "backup": {
+        "operator_id": "REPLACE_WITH_DIFFERENT_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      }
+    },
+    "community_support": {
+      "primary": {
+        "operator_id": "REPLACE_WITH_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      },
+      "backup": {
+        "operator_id": "REPLACE_WITH_DIFFERENT_OPERATOR_ID",
+        "display_name": "REPLACE_WITH_NAME",
+        "contact_channel": "REPLACE_WITH_PRIVATE_CONTACT"
+      }
+    }
+  }
+}

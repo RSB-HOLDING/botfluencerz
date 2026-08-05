@@ -1,0 +1,9 @@
+Vercel redeploy trigger Sat Apr  4 23:45:50 +03 2026
+.git
+.next
+.trash
+node_modules
+coverage
+*.log
+*.tsbuildinfo
+supabase/.temp

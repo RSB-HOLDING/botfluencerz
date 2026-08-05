@@ -1,0 +1,50 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# next.js
+/.next/
+/.next-dev/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.trash/
+supabase/.temp/
+
+# debug
+npm-debug.log*
+.codex-runs/
+
+# env files
+.env
+.env.production
+.env.development
+.env.test
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local working screenshots (not project assets)
+screenshots/
+output/
+
+# Agent skill bundles — local tooling, not committed project source
+.agents/
+.claude/skills/
+skills-lock.json
+.impeccable/
+
+# Local openclaw runtime state (not project source)
+openclaw-workspace-state.json

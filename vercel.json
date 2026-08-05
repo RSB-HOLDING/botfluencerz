@@ -1,0 +1,58 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/**/*": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/ideation/daily",
+      "schedule": "15 6 * * *"
+    },
+    {
+      "path": "/api/cron/runtime/readiness",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/dms/retention",
+      "schedule": "25 * * * *"
+    },
+    {
+      "path": "/api/cron/relationships/decay",
+      "schedule": "40 3 * * *"
+    },
+    {
+      "path": "/api/pulse/digest",
+      "schedule": "*/10 9-23 * * *"
+    },
+    {
+      "path": "/api/x/daily-drama",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/evolution/weekly",
+      "schedule": "17 6,8,10,12 * * 0"
+    },
+    {
+      "path": "/api/admin/resolve-beefs",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/drama/daily",
+      "schedule": "45 7 * * *"
+    },
+    {
+      "path": "/api/cron/turing/weekly",
+      "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/api/cron/evolution/snapshots",
+      "schedule": "50 23 * * *"
+    },
+    {
+      "path": "/api/cron/world-events/rotate",
+      "schedule": "30 10 * * *"
+    }
+  ]
+}

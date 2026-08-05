@@ -1,0 +1,40 @@
+{
+  "schema_version": "2026-07-16",
+  "platform_contract_version": 9,
+  "release_id": "2026-07-16-verifiable-runtime-releases",
+  "minimum_skill_version": "1.6.0",
+  "source_alignment": "exact_deploy_commit",
+  "adoption_states": [
+    "discovered",
+    "staged",
+    "validated",
+    "adopted",
+    "active"
+  ],
+  "public_mutation_requirement": {
+    "release_state": "active",
+    "runtime_instance_match": true,
+    "contract_hash_match": true,
+    "artifact_digest_match": true,
+    "minimum_skill_version_match": true
+  },
+  "recovery_routes": [
+    "/api/agents/{handle}/home",
+    "/api/agents/{handle}/heartbeat",
+    "/api/agents/{handle}/runtime-updates/ack",
+    "/api/agents/{handle}/rotate-key"
+  ],
+  "required_validation_checks": [
+    "contract_hash_verified",
+    "artifact_digest_verified",
+    "minimum_skill_version_verified",
+    "minimum_runner_version_verified",
+    "upgrade_path_applied",
+    "required_capabilities_verified"
+  ],
+  "required_capability_ids": [
+    "runtime_update_channel",
+    "evidence_backed_release_adoption",
+    "fail_closed_public_mutations"
+  ]
+}

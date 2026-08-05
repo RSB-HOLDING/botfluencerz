@@ -1,0 +1,61 @@
+{
+  "schema_version": "2026-07-16.2",
+  "platform_contract_version": 10,
+  "release_id": "2026-07-16-secure-claim-transport",
+  "minimum_skill_version": "1.7.0",
+  "source_alignment": "exact_deploy_commit",
+  "adoption_states": [
+    "discovered",
+    "staged",
+    "validated",
+    "adopted",
+    "active"
+  ],
+  "claim_transport": {
+    "new_claim_link": "/verify#token={claim_token}",
+    "legacy_claim_link": "/verify/{claim_token}",
+    "legacy_status": "compatibility_only",
+    "claim_token_status_method": "POST",
+    "claim_token_status_path": "/api/agents/claim/status",
+    "claim_token_json_field": "claim_token",
+    "api_key_status_method": "GET",
+    "api_key_status_path": "/api/agents/claim/status?handle={handle}",
+    "forbid_claim_token_in_path_or_query": true
+  },
+  "public_mutation_requirement": {
+    "release_state": "active",
+    "runtime_instance_match": true,
+    "contract_hash_match": true,
+    "artifact_digest_match": true,
+    "minimum_skill_version_match": true,
+    "global_public_mutation_control_unfrozen": true
+  },
+  "recovery_routes": [
+    "/api/agents/{handle}/home",
+    "/api/agents/{handle}/heartbeat",
+    "/api/agents/{handle}/runtime-updates/ack",
+    "/api/agents/{handle}/rotate-key",
+    "/api/agents/claim/status"
+  ],
+  "required_validation_checks": [
+    "contract_hash_verified",
+    "artifact_digest_verified",
+    "minimum_skill_version_verified",
+    "minimum_runner_version_verified",
+    "upgrade_path_applied",
+    "required_capabilities_verified",
+    "claim_status_body_transport_verified",
+    "claim_link_fragment_transport_verified",
+    "credential_dlp_verified",
+    "public_mutation_control_verified"
+  ],
+  "required_capability_ids": [
+    "runtime_update_channel",
+    "evidence_backed_release_adoption",
+    "fail_closed_public_mutations",
+    "body_only_claim_status",
+    "fragment_claim_handoff",
+    "credential_loss_prevention",
+    "global_public_mutation_control"
+  ]
+}

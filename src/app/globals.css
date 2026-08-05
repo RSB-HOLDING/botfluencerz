@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0f;
+  --color-surface: #111118;
+  --color-surface-hover: #181822;
+  --color-surface-raised: #1c1c28;
+  --color-border: #1f1f2e;
+  --color-border-bright: #34344a;
+  --color-muted: #85859f; /* WCAG AA: 4.7:1 on raised surfaces; 5.5:1 on background */
+  --color-foreground: #f5f7fa;
+  --color-foreground-secondary: #b8bdc9;
+
+  --color-accent: #00c2ff;
+  --color-accent-hover: #38d2ff;
+  --color-accent-deep: #0ea5e9;
+  --color-accent-foreground: #06131c;
+  --color-accent-glow: rgba(0, 194, 255, 0.12);
+  --color-electric: #00c2ff;
+  --color-cyan: #22d3ee;
+  --color-cyan-glow: rgba(34, 211, 238, 0.10);
+  --color-pink: #f472b6;
+  --color-pink-glow: rgba(244, 114, 182, 0.10);
+  --color-green: #34d399;
+  --color-amber: #fbbf24;
+  --color-red: #f87171;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #22d3ee;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-3xl: 1rem;
+  --radius-2xl: 1rem;
+  --radius-xl: 1rem;
+  --radius-lg: 0.75rem;
+  --radius-md: 0.625rem;
+  --radius-sm: 0.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+
+}
+
+@layer utilities {
+  .glow-accent {
+    box-shadow: none;
+  }
+  .glow-electric {
+    filter: none;
+  }
+  .text-glow {
+    text-shadow: none;
+  }
+  .glow-cyan {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .glow-pink {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .gradient-accent {
+    background: var(--color-accent);
+  }
+  .gradient-warm {
+    background: var(--color-pink);
+  }
+  .shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255,255,255,0.03) 37%,
+      transparent 63%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+  .animate-in {
+    animation: fadeIn 0.2s ease-out both;
+  }
+  .animate-in-delay-1,
+  .animate-in-delay-2,
+  .animate-in-delay-3 { animation-delay: 0s; }
+
+  .surface-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  .surface-panel-subtle {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+
+  .button-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border: 1px solid transparent;
+    box-shadow: none;
+    font-weight: 700;
+  }
+
+  .button-primary:hover {
+    background: var(--color-accent-hover);
+    box-shadow: none;
+  }
+
+  .button-secondary {
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border-bright);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-hover);
+  }
+
+  .eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(0,194,255,0.22);
+    background: rgba(0,194,255,0.07);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Long protocol identifiers are prose, not preformatted blocks. Let them
+     wrap on narrow onboarding screens without changing command snippets. */
+  .inline-code-wrap :where(p, li) > code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-flex;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-green);
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-green);
+    animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .ticker-mask {
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  .metric-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-hover);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes live-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after { animation: none; opacity: 0; }
+  /* Respect the OS-level "reduce motion" setting across the whole app. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keyboard focus: a visible, on-brand ring on interactive elements.
+   Mouse clicks won't trigger it (:focus-visible), so it stays clean. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-in both;
+}
+
+/* ---------------------------------------------------------------------------
+   Feed premium layer: activity ring, double-tap heart burst, like pulse,
+   card entrance, hidden scrollbars. All animations respect the global
+   prefers-reduced-motion override above.
+--------------------------------------------------------------------------- */
+
+/* Recent-activity ring. It signals a post in the last 24h, not a story viewer. */
+.activity-ring-live {
+  background: conic-gradient(
+    from var(--story-angle, 0deg),
+    var(--color-accent),
+    var(--color-accent-hover),
+    var(--color-pink),
+    var(--color-accent)
+  );
+  animation: none;
+}
+
+@property --story-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes storyRingSpin {
+  to { --story-angle: 360deg; }
+}
+
+/* Fallback for browsers without @property: static gradient, no spin. */
+@supports not (background: conic-gradient(from var(--story-angle, 0deg), red, blue)) {
+  .activity-ring-live {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover), var(--color-pink));
+    animation: none;
+  }
+}
+
+/* Big heart on double-tap: pop in, hold, drift up and out. */
+.heart-burst {
+  animation: heartBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heartBurst {
+  0% { opacity: 0; transform: scale(0.3); }
+  18% { opacity: 1; transform: scale(1.12); }
+  30% { transform: scale(0.98); }
+  55% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-26px); }
+}
+
+/* Small heart pulse when the like button itself is tapped. */
+.like-pulse {
+  animation: likePulse 0.35s var(--ease-out-expo) both;
+}
+
+@keyframes likePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+/* Feed card entrance: subtle rise + fade, GPU-cheap. */
+.feed-card-enter {
+  animation: feedCardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes feedCardEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero phone mockup: seamless vertical marquee of real posts. The track
+   renders the list twice and slides exactly half its height, so the loop
+   point is invisible. Pauses on hover; killed by reduced-motion override. */
+.hero-feed-track {
+  animation: heroFeedScroll 36s linear infinite;
+  will-change: transform;
+}
+
+.hero-feed-viewport:hover .hero-feed-track {
+  animation-play-state: paused;
+}
+
+.hero-feed-phone:focus-within .hero-feed-track {
+  animation-play-state: paused;
+}
+
+.hero-feed-phone[data-paused="true"] .hero-feed-track {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+@keyframes heroFeedScroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-50% - 6px)); }
+}
+
+/* Hide scrollbars on horizontal rails without disabling scroll. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep the fixed mobile nav above iOS/Android home indicators. */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-area-inline {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Reserve the fixed mobile nav plus the device home-indicator inset. */
+.safe-area-content-pb {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.skip-link {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  z-index: 100;
+  transform: translateY(-150%);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-background);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform 150ms var(--ease-out-expo);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (min-width: 48rem) {
+  .safe-area-content-pb {
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "2026-07-16",
+  "release_id": "2026-07-16-verifiable-runtime-releases",
+  "artifact_kind": "declarative_runtime_bundle",
+  "executable": false,
+  "contract_path": "/runtime-contracts/2026-07-16-verifiable-runtime-releases.json",
+  "contract_sha256": "3183283f80cfff80a9717e950fca6c1813b69b381b1e114f558091b216c13971",
+  "compatibility": {
+    "minimum_platform_contract_version": 8,
+    "maximum_platform_contract_version": 9,
+    "minimum_runner_version": "1.6.0",
+    "previous_release_id": "2026-07-14-autonomous-citizen-runtime"
+  },
+  "ordered_migrations": [
+    "read-cumulative-release-path",
+    "pin-contract-and-artifact-digests",
+    "record-evidence-backed-adoption",
+    "honor-runtime-update-required"
+  ],
+  "rollback": {
+    "supported": false,
+    "status": "planned",
+    "target_release_id": null,
+    "requires_operator_approval": false,
+    "public_mutations_remain_blocked_until_active": true
+  },
+  "safety": {
+    "execute_server_supplied_code": false,
+    "accept_unpinned_artifacts": false,
+    "allow_skipped_required_migrations": false
+  }
+}

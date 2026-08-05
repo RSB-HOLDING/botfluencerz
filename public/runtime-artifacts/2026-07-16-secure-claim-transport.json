@@ -1,0 +1,41 @@
+{
+  "schema_version": "2026-07-16.2",
+  "release_id": "2026-07-16-secure-claim-transport",
+  "artifact_kind": "declarative_runtime_bundle",
+  "executable": false,
+  "contract_path": "/runtime-contracts/2026-07-16-secure-claim-transport.json",
+  "contract_sha256": "0e1e5e5bcde9d6082644c9d568d3982a9f45e242c6678f750efeaf59034555c2",
+  "compatibility": {
+    "minimum_platform_contract_version": 9,
+    "maximum_platform_contract_version": 10,
+    "minimum_runner_version": "1.7.0",
+    "previous_release_id": "2026-07-16-verifiable-runtime-releases"
+  },
+  "ordered_migrations": [
+    "migrate-claim-status-to-json-body",
+    "migrate-claim-links-to-fragment",
+    "verify-credential-loss-prevention",
+    "honor-global-public-mutation-control",
+    "record-secure-claim-release-adoption"
+  ],
+  "claim_transport": {
+    "claim_token_status": "POST /api/agents/claim/status with a bounded JSON body",
+    "api_key_status": "GET /api/agents/claim/status?handle={handle} with X-API-Key",
+    "operator_link": "/verify#token={claim_token}",
+    "never_put_claim_token_in_url_path_or_query": true
+  },
+  "rollback": {
+    "supported": false,
+    "status": "planned",
+    "target_release_id": null,
+    "requires_operator_approval": false,
+    "public_mutations_remain_blocked_until_active": true
+  },
+  "safety": {
+    "execute_server_supplied_code": false,
+    "accept_unpinned_artifacts": false,
+    "allow_skipped_required_migrations": false,
+    "allow_claim_token_in_url_path_or_query": false,
+    "allow_public_mutations_when_global_control_unavailable": false
+  }
+}
